@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <title>課題4（バリデーション付き）</title>
+  <!-- 外部CSSファイルの読み込み -->
+  <link rel="stylesheet" href="style_4.css">
+</head>
+
+<body>
+  <!-- メインコンテナ -->
+  <div class="container">
+    <!-- ヘッダー領域（入力フォーム部分） -->
+    <div class="header">
+      <!-- 左側：氏名と性別 -->
+      <table>
+        <tr>
+          <td>氏名</td>
+        </tr>
+        <tr>
+          <td><input type="text" id="nameInput" placeholder="コントロール:text" maxlength="20"></td>
+        </tr>
+        <tr>
+          <td>性別</td>
+        </tr>
+        <tr>
+          <td>
+            <label><input type="radio" name="gender" value="男"> 男</label>
+            <label><input type="radio" name="gender" value="女"> 女</label>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 右側：身長・体重とBMI -->
+      <table>
+        <tr>
+          <td>身長／体重</td>
+        </tr>
+        <tr>
+          <td>
+            <input type="text" id="heightInput" placeholder="cm" inputmode="decimal" pattern="\d*"
+              title="数字または小数（最大2桁）で入力してください">
+            <input type="text" id="weightInput" placeholder="kg" inputmode="decimal" pattern="\d*"
+              title="数字または小数（最大2桁）で入力してください">
+          </td>
+        </tr>
+        <tr>
+          <td>
+            BMI <input type="text" id="bmiOutput" readonly>
+            <button onclick="calculateBMI()">計算</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- メインボタン -->
+    <div class="main">
+      <button class="test-button" onclick="openModal()">テストボタン</button>
+    </div>
+  </div>
+
+  <!-- モーダル：最初に表示されるポップアップ -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <p>氏名: <input type="text" id="modalNameInput" placeholder="氏名を入力" maxlength="20"></p>
+      <p>性別:
+        <label><input type="radio" name="modalGender" value="男"> 男</label>
+        <label><input type="radio" name="modalGender" value="女"> 女</label>
+      </p>
+      <button onclick="submitModal()">OK</button>
+    </div>
+  </div>
+
+  <!-- 外部JSファイルの読み込み -->
+  <script src="script_4.js"></script>
+</body>
+
+</html>
