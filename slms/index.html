@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLMS</title>
+<meta name="apple-mobile-web-app-title" content="SLMS">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="apple-touch-icon" href="/slms/icon-180.png">
+<link rel="icon" href="/slms/icon-192.png">
+<link rel="manifest" href="/slms/manifest.webmanifest">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0f172a;color:#fff;font-family:system-ui,sans-serif}img{width:96px;border-radius:22px}a{color:#fbbf24}</style>
+</head>
+<body>
+<img src="/slms/icon-180.png" alt="">
+<p>SLMSを開いています…</p>
+<p><a id="go" href="https://claude.ai/artifact/VBdaf5jt5gLrbNnVZxhcQU">開かないときはここをタップ</a></p>
+<script>
+// ?stay で開くと移動せずに止まる（URLは /slms/ に戻すので、ホーム画面にはそのまま登録される）
+if(/[?&]stay/.test(location.search)){history.replaceState(null,"","/slms/");document.querySelector("p").textContent="共有ボタン →「ホーム画面に追加」で登録してください"}
+else setTimeout(()=>location.replace(document.getElementById("go").href),300);
+</script>
+</body>
+</html>
