@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配合ダンジョン</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3f5a2a">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#3f5a2a;color:#fff;font:16px sans-serif;text-align:center}img{width:120px;image-rendering:pixelated;border-radius:24px}a{color:#ffe878;display:inline-block;margin-top:16px;padding:12px 20px}</style>
+</head><body><div><img src="icon-180.png" alt=""><p>いきもの配合ダンジョンを開いています…</p><a id="go" href="https://claude.ai/artifact/ViXdwi19pYNcCaWtEz7oqr">開かないときはここをタップ</a></div>
+<script>
+// ?stay で開くと移動せず、URLだけ ?stay なしに戻す → その状態で「ホーム画面に追加」
+if(location.search.includes('stay')){history.replaceState(null,'',location.pathname);document.querySelector('p').textContent='共有ボタン →「ホーム画面に追加」で登録できます'}
+else setTimeout(()=>location.replace(document.getElementById('go').href),300);
+</script></body></html>
